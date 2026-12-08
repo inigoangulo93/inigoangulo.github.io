@@ -43,10 +43,12 @@
 <nav class="cs-nav" id="csNav">
 <a href="#s01" class="cs-nav__link"><span class="cs-nav__num">01</span>Problem</a>
 <a href="#s02" class="cs-nav__link"><span class="cs-nav__num">02</span>Insight</a>
-<a href="#s03" class="cs-nav__link"><span class="cs-nav__num">03</span>Canvas</a>
-<a href="#s04" class="cs-nav__link"><span class="cs-nav__num">04</span>One launch</a>
-<a href="#s05" class="cs-nav__link"><span class="cs-nav__num">05</span>Mistakes</a>
-<a href="#s06" class="cs-nav__link"><span class="cs-nav__num">06</span>Outcome</a>
+<a href="#s03" class="cs-nav__link"><span class="cs-nav__num">03</span>Version one</a>
+<a href="#s04" class="cs-nav__link"><span class="cs-nav__num">04</span>Canvas</a>
+<a href="#s05" class="cs-nav__link"><span class="cs-nav__num">05</span>One launch</a>
+<a href="#s06" class="cs-nav__link"><span class="cs-nav__num">06</span>System</a>
+<a href="#s07" class="cs-nav__link"><span class="cs-nav__num">07</span>At scale</a>
+<a href="#s08" class="cs-nav__link"><span class="cs-nav__num">08</span>Outcome</a>
 <a href="#" class="cs-nav__top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">&#8593; Top</a>
 </nav>
 <article class="cs">
@@ -76,7 +78,7 @@
     <span class="cs__type">B2B SaaS / Agentic Pipeline / Content Operations</span>
     <h1 class="cs__h">The AI could already write the content. Nobody would let it ship.</h1>
     <p class="cs__sub">ShelfFlow makes agent work supervisable. Six agents carry the volume, every decision belongs to a named person at one of four gates, and the system can always answer one question: who approved this?</p>
-    <p class="cs__sub" style="margin-top:12px;color:var(--t3)">I owned the product end to end: strategy and pipeline architecture, agent orchestration boundaries, state machine design, decision authority mapping and the full supervision interface.</p>
+    <p class="cs__sub" style="margin-top:12px;color:var(--t3)">I led the product end to end, with two designers: strategy and pipeline architecture, agent orchestration boundaries, state machine design, decision authority mapping and the full supervision interface.</p>
   </div>
 
   <!-- Metrics -->
@@ -346,7 +348,27 @@
   </div>
 
   <div class="cs__section" id="s03" data-reveal>
-    <span class="cs__section-num">03 The Product Decision</span>
+    <span class="cs__section-num">03 The First Version</span>
+    <h2 class="cs__section-h">Two things v1 got wrong, and what testing showed.</h2>
+    <div class="cs__section-text">
+      <p>What the rest of this page shows is the second version. Both mistakes in the first one had the same root: I treated control as something you add, when it is something people have to be able to carry.</p>
+    </div>
+
+    <div class="cs__reflection" style="border-color:var(--dn);background:var(--dng)">
+      <span class="cs__reflection-h" style="color:var(--dn)">Six gates</span>
+      <span class="cs__reflection-text" style="display:block"><span style="display:grid;grid-template-columns:92px 1fr;gap:12px;margin-top:10px"><span style="font-family:var(--m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-top:4px">Saw</span><span>v1 had 6 decision gates, one per stage. In testing, content leads approved two of them, at brief intake and after retailer adaptation, within seconds. They were signing, not deciding.</span></span><span style="display:grid;grid-template-columns:92px 1fr;gap:12px;margin-top:10px"><span style="font-family:var(--m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-top:4px">Changed</span><span>I cut to 4 gates, placed where a real decision happens. What the two removed gates looked at is still checked, by agents, and reaches a person at the next gate.</span></span><span style="display:grid;grid-template-columns:92px 1fr;gap:12px;margin-top:10px"><span style="font-family:var(--m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-top:4px">Now</span><span>A gate only exists where someone can say no for a reason. On the canvas you can add one, and the first thing the tool asks is who signs it.</span></span></span>
+    </div>
+
+    <div class="cs__reflection" style="border-color:var(--dn);background:var(--dng)">
+      <span class="cs__reflection-h" style="color:var(--dn)">Approving in bulk</span>
+      <span class="cs__reflection-text" style="display:block"><span style="display:grid;grid-template-columns:92px 1fr;gap:12px;margin-top:10px"><span style="font-family:var(--m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-top:4px">Saw</span><span>v1 let reviewers approve packages in bulk without opening them. In testing they did exactly that to save time.</span></span><span style="display:grid;grid-template-columns:92px 1fr;gap:12px;margin-top:10px"><span style="font-family:var(--m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-top:4px">Changed</span><span>The shortcut stays locked until each remaining package has been opened, and a review-time floor per cell marks approvals that come too fast.</span></span><span style="display:grid;grid-template-columns:92px 1fr;gap:12px;margin-top:10px"><span style="font-family:var(--m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-top:4px">Now</span><span>You can test it in <a href="/lab/hold-the-gate/" style="color:inherit">the Lab</a>: press the shortcut early and it refuses, and the refusal is written to the audit trail.</span></span></span>
+    </div>
+
+    <p class="cs__img-cap" style="text-align:left;margin:0 0 20px">The test sessions are under NDA, so this page shows the mechanism each finding produced, not the recordings.</p>
+  </div>
+
+  <div class="cs__section" id="s04" data-reveal>
+    <span class="cs__section-num">04 The Canvas</span>
     <h2 class="cs__section-h">One canvas. The workflow is built on it, and then it runs there.</h2>
     <div class="cs__section-text">
       <p>The obvious interface was a progress view: stages on a line and a bar that fills. It would have hidden what the team most needed to see, which is how the work is wired and where each person stands in it. So the canvas does two jobs. The operator composes the pipeline on it, and the same drawing then executes.</p>
@@ -366,93 +388,19 @@
 
   <div class="cs__img" data-reveal><img src="../img/shelfflow/v6/run-live.webp?v=1208b" alt="The canvas in the middle of a run, panned to the checks: the Spec Checker is working through three retailers, later steps are joined by dotted lines, and a minimap in the corner shows the whole flow" width="1920" height="1080" loading="lazy" decoding="async"></div>
   <p class="cs__img-cap">The same canvas halfway through a run, panned to the checks. Dotted lines have not run yet, the diamonds in the launch bar say which gate the launch has reached, and the minimap shows where this view sits in the whole flow.</p>
-  <div class="cs__img" data-reveal><img src="../img/shelfflow/v6/gate-timeline.webp?v=1208b" alt="Five moments of a gate shown in its header: Done in light grey, Now in solid dark, Up next in white, Maybe with a dotted outline and Blocked with a red outline and chip" width="1920" height="372" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">In Build every gate is dark, because it marks where a person decides. Once the launch runs, the header tells time: finished gates go light, the one that is waiting stays dark, and a branch that may not happen is dotted. Every state also has a label, so colour is never the only signal.</p>
-    <div class="cs__section-text">
-      <p>Every node opens into more detail, and the canvas has to make that clear. A toolbar on every node would put around sixty controls on screen and bury the view of the whole launch. A toolbar that only appears on hover cannot be found, and does not exist on a touch screen. So visibility follows relevance, in three layers: a small mark on every node says it opens, the toolbar appears when a node is hovered or selected, and the one decision that is yours is a button inside the node, always there. What opens is as predictable: any node opens in the side panel to look, expands to a full view to study, and only the Review button on a gate starts a decision, one at a time.</p>
-    </div>
-
-  <div class="cs__img" data-reveal><img src="../img/shelfflow/v6/three-layers.webp?v=1208b" alt="The same agent node at rest, on hover with its toolbar, and selected with the toolbar pinned, next to a gate whose Review button sits inside the node" width="1920" height="640" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">The same node at rest, on hover and selected. On the right, the gate that is waiting on you carries its own button.</p>
-  <div class="cs__img" data-reveal><img src="../img/shelfflow/v6/node-toolbar.webp?v=1208b" alt="A gate selected in Build mode with its toolbar above it: Change owner, open in side panel, expand, and a More menu that opens upward with Duplicate, Copy link and a locked Delete" width="1920" height="1080" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">The toolbar in Build. One action changes with the node and the other three stay put. The menu opens away from the row, so it never covers the node it belongs to.</p>
-    <div class="cs__section-text">
-      <p>Before any of that, the operator says where the launch goes. Markets and retailers are chosen first, because everything downstream follows from them: how many packages there are, which claims rules apply and who has to sign. Retailers depend on the market, so the choice is a grid, and the package count moves as it changes.</p>
-    </div>
-
-  <div class="cs__screens" data-reveal>
-    <div class="cs__screen"><img src="../img/shelfflow/v5/scope-step.webp?v=1208b" alt="Setting the scope of a launch: markets on the left, a grid of retailers per market on the right, and the package count below" width="1920" height="1080" loading="lazy" decoding="async"><span class="cs__screen-label">Scope first / markets, retailers, package count</span></div>
-    <div class="cs__screen"><img src="../img/shelfflow/v5/scope-panel.webp?v=1208b" alt="The scope panel open on the canvas, previewing what adding the United Kingdom would change" width="1920" height="1080" loading="lazy" decoding="async"><span class="cs__screen-label">On the canvas / what a second market adds</span></div>
-  </div>
-  <p class="cs__img-cap">Lumina Glow goes to one market and three retailers: 6 products, 3 retailers, 2 variants, 36 packages. Adding the United Kingdom would add 24.</p>
-  <div class="cs__img" data-reveal><img src="../img/shelfflow/v5/scope-markets.webp?v=1208b" alt="The canvas with two markets: after the retailer checks the flow forks per market, each lane with its own Compliance Scanner rules and its own Gate 3, and the UK gate has no owner yet" width="1920" height="1080" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">A second market is more than extra packages. The canvas forks per market, each lane gets its own claims rules and its own Gate 3, and the launch cannot run until the new gate has an owner.</p>
-    <div class="cs__section-text">
-      <p>The drawing also changes with the brief. A copy refresh on two retailers needs four agents. A seasonal promo needs new visuals, so the operator brings in an optional Image Generator that runs beside the Copy Drafter and arrives at the same gate. A new product line needs every check. ShelfFlow reads the brief and suggests the closest shape.</p>
-    </div>
-
-  <div class="cs__screens" data-reveal>
-    <div class="cs__screen"><img src="../img/shelfflow/v4/brief-templates.webp?v=1208b" alt="Starting a launch: four pipeline templates, with Promo campaign suggested from the brief" width="1920" height="1080" loading="lazy" decoding="async"><span class="cs__screen-label">Start from the brief / a shape is suggested</span></div>
-    <div class="cs__screen"><img src="../img/shelfflow/v4/promo-canvas.webp?v=1208b" alt="The canvas for a promo campaign, with an optional Image Generator node beside the Copy Drafter" width="1920" height="1080" loading="lazy" decoding="async"><span class="cs__screen-label">Promo canvas / an optional agent joins</span></div>
-  </div>
-  <p class="cs__img-cap">Holiday Gift Sets needs new visuals and carries no regulated claims, so the promo shape is suggested.</p>
-  <div class="cs__img" data-reveal><img src="../img/shelfflow/v4/zoom-optional-node.webp?v=1208b" alt="Close view of the promo canvas: after Gate 1 the path forks to the Copy Drafter and to an Image Generator node tagged optional that shows its packshots, and both meet at Gate 2" width="1664" height="724" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">The optional node, up close. After Gate 1 the path forks: copy on one branch, visuals on the other, and both meet at Gate 2.</p>
-  <div class="cs__img" data-reveal><img src="../img/shelfflow/v4/image-node.webp?v=1208b" alt="The Image Generator node expanded: inputs, generated visuals per retailer format, boundaries and track record" width="1920" height="1080" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">Open the node and it shows what every agent shows: what it used, what it made, and what it is not allowed to do. It composes from approved packshots, cannot add a claim or a price, and its output still waits for a person.</p>
-  <div class="cs__img" data-reveal><img src="../img/shelfflow/v4/zoom-image-node.webp?v=1208b" alt="Generated visuals for gift sets by retailer format: some ready, one redone, two still generating" width="1800" height="1194" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">Its output: one visual per gift set and retailer format. One was redone for being off brand before anyone saw it. These images were generated for the demo.</p>
-  <div class="cs__img" data-reveal><img src="../img/shelfflow/v4/three-canvases.webp?v=1208b" alt="Three canvases compared: a copy refresh with four agents, a promo campaign with five, and a full launch with six and a legal branch" width="1920" height="1080" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">Three briefs, three canvases, drawn with the same nodes at the same zoom: four, five and six agents. The gates do not move.</p>
-    <div class="cs__section-text">
-      <p>A shape that worked should not be rebuilt by hand. Once a launch is live, the operator can save it as a template, and Brief Parser does the sorting: it compares past launches and splits every setting into what stays fixed, what comes filled in, and what is asked each time. The next promo is four fields instead of a brief.</p>
-      <p>Templates follow the rule the rest of the product follows: agents propose and a named person decides. The operator builds a template and the Content Lead publishes it. When launches drift away from it, or a retailer changes a limit, Diff Reporter proposes a new version with its evidence. Launches already running stay on the version they started with.</p>
-    </div>
-
-  <div class="cs__screens" data-reveal>
-    <div class="cs__screen"><img src="../img/shelfflow/v5/template-save.webp?v=1208b" alt="Save as template: the settings of a live launch sorted into three columns, Fixed, Default and Ask every time" width="1920" height="1080" loading="lazy" decoding="async"><span class="cs__screen-label">Save as template / the agent sorts the settings</span></div>
-    <div class="cs__screen"><img src="../img/shelfflow/v5/template-launch.webp?v=1208b" alt="A new launch started from a template: four fields to fill in, next to the list of what is already decided" width="1920" height="1080" loading="lazy" decoding="async"><span class="cs__screen-label">New launch / four fields, the rest is decided</span></div>
-  </div>
-  <p class="cs__img-cap">Alex saves Holiday Gift Sets as a template. The next gift set launch asks for products, dates, the offer claim and the packshots, and nothing else.</p>
-  <div class="cs__img" data-reveal><img src="../img/shelfflow/v5/template-update.webp?v=1208b" alt="A proposed template update from version 3 to version 4: two changes with their evidence, the affected node marked on the canvas, and approve or dismiss" width="1920" height="1080" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">Keeping it current. Image Generator was added by hand in 4 of the last 5 launches, so Diff Reporter proposes turning it on by default. Maya can approve both changes, one, or none.</p>
-  <div class="cs__img" data-reveal><img src="../img/shelfflow/v5/template-library.webp?v=1208b" alt="The template library: three templates owned by the team with their state and usage, and the three shapes that ship with ShelfFlow, locked" width="1920" height="1080" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">The library. The team's templates carry a state, a version and how long they take to reach Live. The three shapes that ship with ShelfFlow can be duplicated, not edited.</p>
-  <div class="cs__img" data-reveal><img src="../img/shelfflow/v5/chip-system.webp?v=1208b" alt="The chip system: five kinds of label, each answering one question, the life cycle of a launch, a template and a gate, and how each state shows up on the canvas" width="1920" height="1080" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">Templates added a second thing that could be a draft, so every label in the product was sorted again. A chip now answers one question: where it is, what the agent is doing, what rule applies, where it came from, or how many. On the canvas the same states sit in the header of the node they describe.</p>
-  <a href="/lab/hold-the-gate/" data-reveal style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:rgba(45,212,191,.04);border:1px solid rgba(45,212,191,.25);border-radius:12px;padding:22px 26px;margin:28px 0;text-decoration:none">
-    <span style="flex:1;min-width:240px">
-      <span style="display:block;font-family:var(--m);font-size:11px;color:var(--ac);letter-spacing:2px">&#9670; IN THE LAB, 4 MIN</span>
-      <span style="display:block;font-family:var(--s);font-size:1.15rem;font-weight:700;color:var(--t1);margin:10px 0 6px">Build the pipeline. Then hold the gate.</span>
-      <span style="display:block;font-family:var(--s);font-size:.9rem;color:var(--t2);line-height:1.65">A working canvas on synthetic data. Place the agents, wire the flagged branch to a gate, name who signs it and run the launch. At the end you see your pipeline next to the one that shipped.</span>
-    </span>
-    <span style="font-family:var(--m);font-size:.8rem;color:var(--ac);white-space:nowrap">Open Hold the Gate &#8594;</span>
-  </a>
   </div>
 
-  <div class="cs__section" id="s04" data-reveal>
-    <span class="cs__section-num">04 One Launch, Start to Finish</span>
+  <div class="cs__section" id="s05" data-reveal>
+    <span class="cs__section-num">05 One Launch, Start to Finish</span>
     <h2 class="cs__section-h">Lumina Glow, from brief to live in 2 hours 22 minutes.</h2>
     <div class="cs__section-text">
-      <p>The rest of the page follows one launch from the demo data: Lumina Glow, a Vitamin C line, six products on Amazon, Sephora and Walmart. The times come from its audit trail.</p>
+      <p>This section follows one launch from the demo data: Lumina Glow, a Vitamin C line, six products on Amazon, Sephora and Walmart. The times come from its audit trail.</p>
     </div>
 
-    <p style="font-family:var(--m);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin:44px 0 10px">Before the brief / Home</p>
-    <div class="cs__section-text">
-      <p>Maya runs sixteen launches at once, so her day starts on Home. It is built for triage, the way an inbox is: her queue first, oldest wait on top, each row with what is being asked and roughly how long it takes, and the first one already selected so Enter opens it. Next to it, the launches that are not moving and are not hers, each with the reason, the person it waits on and a nudge. Dates for the week and three numbers on agent quality close the row. An earlier version gave the same space to four equal charts, and nothing on it told her where to start.</p>
-      <p>Below, every launch by stage. A card shows what separates one launch from the next: days to launch, progress inside its stage and, when something is wrong, what. The four diamonds in its corner are the same ones the canvas uses: green for a gate already signed, black for the one open now, outlined for the ones still ahead.</p>
-    </div>
-
-  <div class="cs__img" data-reveal><img src="../img/shelfflow/v4/home-dashboard.webp?v=1208b" alt="ShelfFlow home: the decision queue with the first row selected, the launches that are not moving with who they wait on, the dates for the week, and a board of sixteen launches by stage" width="1920" height="1080" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">Home, from the Content Lead's seat. The queue is hers, the list next to it is everyone else's. On the board, black is waiting on her, grey on someone else, violet is an agent working, red is an error.</p>
-  <div class="cs__img" data-reveal><img src="../img/shelfflow/v4/zoom-home-cards.webp?v=1208b" alt="Close view of launch cards: four diamonds for the gates, days to launch, progress bars and error states" width="1800" height="680" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">Three kinds of trouble on the board: a check blocked by a missing spec sheet, an agent that timed out and is retrying, and a launch two days late.</p>
-  <div class="cs__img" data-reveal><img src="../img/shelfflow/v4/home-filter.webp?v=1208b" alt="The board filtered to launches with an error: two cards remain, with the filter conditions open" width="1864" height="484" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">Finding one launch among sixteen: search by name, SKU or retailer, or filter by condition.</p>
     <p style="font-family:var(--m);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin:44px 0 10px">13:02 / A new launch</p>
     <div class="cs__section-text">
       <p>A launch starts with the brief as it arrived: a pasted note with a typo in the title and a spreadsheet of SKUs. Alex does not fill in a form, because structuring the brief is the first agent's job. What the screen does add is the name of the person who signs it, so the first decision has an owner before any agent runs.</p>
-      <p>Two choices follow, both shown above: where the launch goes and which shape it starts from. Then the board opens in Build, already wired, with the four gates on it and a name on each. The legal branch shown earlier is the one thing Alex adds by hand before the run.</p>
+      <p>Two choices follow: where the launch goes and which shape it starts from. Then the board opens in Build, already wired, with the four gates on it and a name on each. The legal branch shown earlier is the one thing Alex adds by hand before the run.</p>
     </div>
 
   <div class="cs__screens" data-reveal>
@@ -460,6 +408,15 @@
     <div class="cs__screen"><img src="../img/shelfflow/v7/build-start.webp?v=1208b" alt="The canvas as it first opens in Build mode: the brief, the first agents and Gates 1 and 2 already wired, a library of nodes on the left and a minimap of the whole flow" width="1920" height="1080" loading="lazy" decoding="async"><span class="cs__screen-label">The board as it opens / gates already owned</span></div>
   </div>
   <p class="cs__img-cap">The first step, and the board it leads to once scope and shape are set.</p>
+    <div class="cs__section-text">
+      <p>The first of those choices is where the launch goes. Markets and retailers are chosen first, because everything downstream follows from them: how many packages there are, which claims rules apply and who has to sign. Retailers depend on the market, so the choice is a grid, and the package count moves as it changes.</p>
+    </div>
+
+  <div class="cs__screens" data-reveal>
+    <div class="cs__screen"><img src="../img/shelfflow/v5/scope-step.webp?v=1208b" alt="Setting the scope of a launch: markets on the left, a grid of retailers per market on the right, and the package count below" width="1920" height="1080" loading="lazy" decoding="async"><span class="cs__screen-label">Scope first / markets, retailers, package count</span></div>
+    <div class="cs__screen"><img src="../img/shelfflow/v5/scope-panel.webp?v=1208b" alt="The scope panel open on the canvas, previewing what adding the United Kingdom would change" width="1920" height="1080" loading="lazy" decoding="async"><span class="cs__screen-label">On the canvas / what a second market adds</span></div>
+  </div>
+  <p class="cs__img-cap">Lumina Glow goes to one market and three retailers: 6 products, 3 retailers, 2 variants, 36 packages. Adding the United Kingdom would add 24.</p>
     <p style="font-family:var(--m);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin:44px 0 10px">13:02 to 13:14 / Gate 1, the brief</p>
     <div class="cs__section-text">
       <p>Alex submits the brief. The Brief Parser structures it into 6 SKUs and 36 packages, and stops on what it cannot settle: the brief names three markets, but every retailer and SKU is US only. Maya answers the question and locks the brief. From here it cannot change silently.</p>
@@ -515,6 +472,84 @@
   <p class="cs__img-cap">The same drawing Alex built, with every node done.</p>
   <div class="cs__img" data-reveal><img src="../img/shelfflow/v7/audit-complete.webp?v=1208c" alt="Audit trail of the finished launch: every step from the brief at 13:02 to Live at 15:24, people in bold, the four gate decisions tagged, and one step open showing who sent three packages back at Gate 3, why, and what the agents did next" width="1920" height="1408" loading="lazy" decoding="async"></div>
   <p class="cs__img-cap">The audit trail of the finished launch, from the brief at 13:02 to Live at 15:24. People are in bold and each gate decision is tagged, so "who approved this claim?" is one row with a name and a time. Every step opens in place: who, what, the note that went to the agent and what happened next.</p>
+  </div>
+
+  <div class="cs__section" id="s06" data-reveal>
+    <span class="cs__section-num">06 The System</span>
+    <h2 class="cs__section-h">Three rules keep every screen reading the same way.</h2>
+    <div class="cs__section-text">
+      <p>A product with six agents, four gates and three views falls apart if each screen invents its own signals. Three rules run through all of them: a gate always tells you where the launch is, an action appears when it is relevant, and a label answers exactly one question.</p>
+    </div>
+
+  <div class="cs__img" data-reveal><img src="../img/shelfflow/v6/gate-timeline.webp?v=1208b" alt="Five moments of a gate shown in its header: Done in light grey, Now in solid dark, Up next in white, Maybe with a dotted outline and Blocked with a red outline and chip" width="1920" height="372" loading="lazy" decoding="async"></div>
+  <p class="cs__img-cap">In Build every gate is dark, because it marks where a person decides. Once the launch runs, the header tells time: finished gates go light, the one that is waiting stays dark, and a branch that may not happen is dotted. Every state also has a label, so colour is never the only signal.</p>
+    <div class="cs__section-text">
+      <p>Every node opens into more detail, and the canvas has to make that clear. A toolbar on every node would put around sixty controls on screen and bury the view of the whole launch. A toolbar that only appears on hover cannot be found, and does not exist on a touch screen. So visibility follows relevance, in three layers: a small mark on every node says it opens, the toolbar appears when a node is hovered or selected, and the one decision that is yours is a button inside the node, always there. What opens is as predictable: any node opens in the side panel to look, expands to a full view to study, and only the Review button on a gate starts a decision, one at a time.</p>
+    </div>
+
+  <div class="cs__img" data-reveal><img src="../img/shelfflow/v6/three-layers.webp?v=1208b" alt="The same agent node at rest, on hover with its toolbar, and selected with the toolbar pinned, next to a gate whose Review button sits inside the node" width="1920" height="640" loading="lazy" decoding="async"></div>
+  <p class="cs__img-cap">The same node at rest, on hover and selected. On the right, the gate that is waiting on you carries its own button.</p>
+  <div class="cs__img" data-reveal><img src="../img/shelfflow/v6/node-toolbar.webp?v=1208b" alt="A gate selected in Build mode with its toolbar above it: Change owner, open in side panel, expand, and a More menu that opens upward with Duplicate, Copy link and a locked Delete" width="1920" height="1080" loading="lazy" decoding="async"></div>
+  <p class="cs__img-cap">The toolbar in Build. One action changes with the node and the other three stay put. The menu opens away from the row, so it never covers the node it belongs to.</p>
+  <div class="cs__img" data-reveal><img src="../img/shelfflow/v5/chip-system.webp?v=1208b" alt="The chip system: five kinds of label, each answering one question, the life cycle of a launch, a template and a gate, and how each state shows up on the canvas" width="1920" height="1080" loading="lazy" decoding="async"></div>
+  <p class="cs__img-cap">Every label in the product was sorted the same way. A chip answers one question: where it is, what the agent is doing, what rule applies, where it came from, or how many. On the canvas the same states sit in the header of the node they describe.</p>
+  </div>
+
+  <div class="cs__section" id="s07" data-reveal>
+    <span class="cs__section-num">07 Beyond One Launch</span>
+    <h2 class="cs__section-h">One launch is the easy case. The product has to hold sixteen.</h2>
+    <div class="cs__section-text">
+      <p>Lumina Glow is one launch, in one market, on a good day. The same product has to work when a Content Lead runs sixteen at once, when a second market arrives, when the brief asks for something else, and when an agent or a person does not answer.</p>
+    </div>
+
+    <p style="font-family:var(--m);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin:44px 0 10px">Sixteen launches / Home</p>
+    <div class="cs__section-text">
+      <p>Maya runs sixteen launches at once, so her day starts on Home. It is built for triage, the way an inbox is: her queue first, oldest wait on top, each row with what is being asked and roughly how long it takes, and the first one already selected so Enter opens it. Next to it, the launches that are not moving and are not hers, each with the reason, the person it waits on and a nudge. Dates for the week and three numbers on agent quality close the row. An earlier version gave the same space to four equal charts, and nothing on it told her where to start.</p>
+      <p>Below, every launch by stage. A card shows what separates one launch from the next: days to launch, progress inside its stage and, when something is wrong, what. The four diamonds in its corner are the same ones the canvas uses: green for a gate already signed, black for the one open now, outlined for the ones still ahead.</p>
+    </div>
+
+  <div class="cs__img" data-reveal><img src="../img/shelfflow/v4/home-dashboard.webp?v=1208b" alt="ShelfFlow home: the decision queue with the first row selected, the launches that are not moving with who they wait on, the dates for the week, and a board of sixteen launches by stage" width="1920" height="1080" loading="lazy" decoding="async"></div>
+  <p class="cs__img-cap">Home, from the Content Lead's seat. The queue is hers, the list next to it is everyone else's. On the board, black is waiting on her, grey on someone else, violet is an agent working, red is an error.</p>
+  <div class="cs__img" data-reveal><img src="../img/shelfflow/v4/zoom-home-cards.webp?v=1208b" alt="Close view of launch cards: four diamonds for the gates, days to launch, progress bars and error states" width="1800" height="680" loading="lazy" decoding="async"></div>
+  <p class="cs__img-cap">Three kinds of trouble on the board: a check blocked by a missing spec sheet, an agent that timed out and is retrying, and a launch two days late.</p>
+  <div class="cs__img" data-reveal><img src="../img/shelfflow/v4/home-filter.webp?v=1208b" alt="The board filtered to launches with an error: two cards remain, with the filter conditions open" width="1864" height="484" loading="lazy" decoding="async"></div>
+  <p class="cs__img-cap">Finding one launch among sixteen: search by name, SKU or retailer, or filter by condition.</p>
+    <p style="font-family:var(--m);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin:44px 0 10px">A second market</p>
+  <div class="cs__img" data-reveal><img src="../img/shelfflow/v5/scope-markets.webp?v=1208b" alt="The canvas with two markets: after the retailer checks the flow forks per market, each lane with its own Compliance Scanner rules and its own Gate 3, and the UK gate has no owner yet" width="1920" height="1080" loading="lazy" decoding="async"></div>
+  <p class="cs__img-cap">A second market is more than extra packages. The canvas forks per market, each lane gets its own claims rules and its own Gate 3, and the launch cannot run until the new gate has an owner.</p>
+    <p style="font-family:var(--m);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin:44px 0 10px">A different brief</p>
+    <div class="cs__section-text">
+      <p>The drawing also changes with the brief. A copy refresh on two retailers needs four agents. A seasonal promo needs new visuals, so the operator brings in an optional Image Generator that runs beside the Copy Drafter and arrives at the same gate. A new product line needs every check. ShelfFlow reads the brief and suggests the closest shape.</p>
+    </div>
+
+  <div class="cs__screens" data-reveal>
+    <div class="cs__screen"><img src="../img/shelfflow/v4/brief-templates.webp?v=1208b" alt="Starting a launch: four pipeline templates, with Promo campaign suggested from the brief" width="1920" height="1080" loading="lazy" decoding="async"><span class="cs__screen-label">Start from the brief / a shape is suggested</span></div>
+    <div class="cs__screen"><img src="../img/shelfflow/v4/promo-canvas.webp?v=1208b" alt="The canvas for a promo campaign, with an optional Image Generator node beside the Copy Drafter" width="1920" height="1080" loading="lazy" decoding="async"><span class="cs__screen-label">Promo canvas / an optional agent joins</span></div>
+  </div>
+  <p class="cs__img-cap">Holiday Gift Sets needs new visuals and carries no regulated claims, so the promo shape is suggested.</p>
+  <div class="cs__img" data-reveal><img src="../img/shelfflow/v4/zoom-optional-node.webp?v=1208b" alt="Close view of the promo canvas: after Gate 1 the path forks to the Copy Drafter and to an Image Generator node tagged optional that shows its packshots, and both meet at Gate 2" width="1664" height="724" loading="lazy" decoding="async"></div>
+  <p class="cs__img-cap">The optional node, up close. After Gate 1 the path forks: copy on one branch, visuals on the other, and both meet at Gate 2.</p>
+  <div class="cs__img" data-reveal><img src="../img/shelfflow/v4/image-node.webp?v=1208b" alt="The Image Generator node expanded: inputs, generated visuals per retailer format, boundaries and track record" width="1920" height="1080" loading="lazy" decoding="async"></div>
+  <p class="cs__img-cap">Open the node and it shows what every agent shows: what it used, what it made, and what it is not allowed to do. It composes from approved packshots, cannot add a claim or a price, and its output still waits for a person.</p>
+  <div class="cs__img" data-reveal><img src="../img/shelfflow/v4/zoom-image-node.webp?v=1208b" alt="Generated visuals for gift sets by retailer format: some ready, one redone, two still generating" width="1800" height="1194" loading="lazy" decoding="async"></div>
+  <p class="cs__img-cap">Its output: one visual per gift set and retailer format. One was redone for being off brand before anyone saw it. These images were generated for the demo.</p>
+  <div class="cs__img" data-reveal><img src="../img/shelfflow/v4/three-canvases.webp?v=1208b" alt="Three canvases compared: a copy refresh with four agents, a promo campaign with five, and a full launch with six and a legal branch" width="1920" height="1080" loading="lazy" decoding="async"></div>
+  <p class="cs__img-cap">Three briefs, three canvases, drawn with the same nodes at the same zoom: four, five and six agents. The gates do not move.</p>
+    <p style="font-family:var(--m);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin:44px 0 10px">Templates</p>
+    <div class="cs__section-text">
+      <p>A shape that worked should not be rebuilt by hand. Once a launch is live, the operator can save it as a template, and Brief Parser does the sorting: it compares past launches and splits every setting into what stays fixed, what comes filled in, and what is asked each time. The next promo is four fields instead of a brief.</p>
+      <p>Templates follow the rule the rest of the product follows: agents propose and a named person decides. The operator builds a template and the Content Lead publishes it. When launches drift away from it, or a retailer changes a limit, Diff Reporter proposes a new version with its evidence. Launches already running stay on the version they started with.</p>
+    </div>
+
+  <div class="cs__screens" data-reveal>
+    <div class="cs__screen"><img src="../img/shelfflow/v5/template-save.webp?v=1208b" alt="Save as template: the settings of a live launch sorted into three columns, Fixed, Default and Ask every time" width="1920" height="1080" loading="lazy" decoding="async"><span class="cs__screen-label">Save as template / the agent sorts the settings</span></div>
+    <div class="cs__screen"><img src="../img/shelfflow/v5/template-launch.webp?v=1208b" alt="A new launch started from a template: four fields to fill in, next to the list of what is already decided" width="1920" height="1080" loading="lazy" decoding="async"><span class="cs__screen-label">New launch / four fields, the rest is decided</span></div>
+  </div>
+  <p class="cs__img-cap">Alex saves Holiday Gift Sets as a template. The next gift set launch asks for products, dates, the offer claim and the packshots, and nothing else.</p>
+  <div class="cs__img" data-reveal><img src="../img/shelfflow/v5/template-update.webp?v=1208b" alt="A proposed template update from version 3 to version 4: two changes with their evidence, the affected node marked on the canvas, and approve or dismiss" width="1920" height="1080" loading="lazy" decoding="async"></div>
+  <p class="cs__img-cap">Keeping it current. Image Generator was added by hand in 4 of the last 5 launches, so Diff Reporter proposes turning it on by default. Maya can approve both changes, one, or none.</p>
+  <div class="cs__img" data-reveal><img src="../img/shelfflow/v5/template-library.webp?v=1208b" alt="The template library: three templates owned by the team with their state and usage, and the three shapes that ship with ShelfFlow, locked" width="1920" height="1080" loading="lazy" decoding="async"></div>
+  <p class="cs__img-cap">The library. The team's templates carry a state, a version and how long they take to reach Live. The three shapes that ship with ShelfFlow can be duplicated, not edited.</p>
     <p style="font-family:var(--m);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin:44px 0 10px">Off the happy path</p>
     <div class="cs__section-text">
       <p>Lumina Glow went through without a failure, and most launches do not. Two things break a pipeline like this one: an agent that stops answering, and a person who does not see that a gate is waiting. Each has a designed path. An agent retries three times on its own, then stops the launch at its node and tells the operator, who can retry it or hand the node to a person. A failed agent never passes work on, so the gate after it stays closed. A person gets a nudge that carries the decision itself, and the two gates that are one question at a time can be answered from a phone.</p>
@@ -523,41 +558,28 @@
   <p class="cs__img-cap">When it does not go to plan: the agent that fails, the nudge as the gate owner gets it, and the gate on a phone. Gate 4 stays on a desk, because 18 choices need both versions side by side.</p>
   <div class="cs__img" data-reveal><img src="../img/shelfflow/v6/connections.webp?v=1208b" alt="Connections: where a launch starts, what the agents check against, where packages go and where people are told, with two connections needing attention" width="1920" height="920" loading="lazy" decoding="async"></div>
   <p class="cs__img-cap">Connections, a settings page reached from the account menu, and the last place a problem hides. The two that need attention here are the same two launches that are not moving on Home: Sephora has no spec sheet for Lip Care, and the claims library is timing out for Deo Sticks.</p>
+  <a href="/lab/hold-the-gate/" data-reveal style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:rgba(45,212,191,.04);border:1px solid rgba(45,212,191,.25);border-radius:12px;padding:22px 26px;margin:28px 0;text-decoration:none">
+    <span style="flex:1;min-width:240px">
+      <span style="display:block;font-family:var(--m);font-size:11px;color:var(--ac);letter-spacing:2px">&#9670; IN THE LAB, 4 MIN</span>
+      <span style="display:block;font-family:var(--s);font-size:1.15rem;font-weight:700;color:var(--t1);margin:10px 0 6px">Build the pipeline. Then hold the gate.</span>
+      <span style="display:block;font-family:var(--s);font-size:.9rem;color:var(--t2);line-height:1.65">A working canvas on synthetic data. Place the agents, wire the flagged branch to a gate, name who signs it and run the launch. At the end you see your pipeline next to the one that shipped.</span>
+    </span>
+    <span style="font-family:var(--m);font-size:.8rem;color:var(--ac);white-space:nowrap">Open Hold the Gate &#8594;</span>
+  </a>
   </div>
 
-  <div class="cs__section" id="s05" data-reveal>
-    <span class="cs__section-num">05 What I Got Wrong</span>
-    <h2 class="cs__section-h">Two things v1 got wrong, and what testing showed.</h2>
-    <div class="cs__section-text">
-      <p>The launch above is the second version. Both mistakes in the first one had the same root: I treated control as something you add, when it is something people have to be able to carry.</p>
-    </div>
-
-    <div class="cs__reflection" style="border-color:var(--dn);background:var(--dng)">
-      <span class="cs__reflection-h" style="color:var(--dn)">Six gates</span>
-      <span class="cs__reflection-text" style="display:block"><span style="display:grid;grid-template-columns:92px 1fr;gap:12px;margin-top:10px"><span style="font-family:var(--m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-top:4px">Saw</span><span>v1 had 6 decision gates, one per stage. In testing, content leads approved two of them, at brief intake and after retailer adaptation, within seconds. They were signing, not deciding.</span></span><span style="display:grid;grid-template-columns:92px 1fr;gap:12px;margin-top:10px"><span style="font-family:var(--m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-top:4px">Changed</span><span>I cut to 4 gates, placed where a real decision happens. What the two removed gates looked at is still checked, by agents, and reaches a person at the next gate.</span></span><span style="display:grid;grid-template-columns:92px 1fr;gap:12px;margin-top:10px"><span style="font-family:var(--m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-top:4px">Now</span><span>A gate only exists where someone can say no for a reason. On the canvas you can add one, and the first thing the tool asks is who signs it.</span></span></span>
-    </div>
-
-    <div class="cs__reflection" style="border-color:var(--dn);background:var(--dng)">
-      <span class="cs__reflection-h" style="color:var(--dn)">Approving in bulk</span>
-      <span class="cs__reflection-text" style="display:block"><span style="display:grid;grid-template-columns:92px 1fr;gap:12px;margin-top:10px"><span style="font-family:var(--m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-top:4px">Saw</span><span>v1 let reviewers approve packages in bulk without opening them. In testing they did exactly that to save time.</span></span><span style="display:grid;grid-template-columns:92px 1fr;gap:12px;margin-top:10px"><span style="font-family:var(--m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-top:4px">Changed</span><span>The shortcut stays locked until each remaining package has been opened, and a review-time floor per cell marks approvals that come too fast.</span></span><span style="display:grid;grid-template-columns:92px 1fr;gap:12px;margin-top:10px"><span style="font-family:var(--m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-top:4px">Now</span><span>You can test it in <a href="/lab/hold-the-gate/" style="color:inherit">the Lab</a>: press the shortcut early and it refuses, and the refusal is written to the audit trail.</span></span></span>
-    </div>
-
-    <p class="cs__img-cap" style="text-align:left;margin:0 0 20px">The test sessions are under NDA, so this page shows the mechanism each finding produced, not the recordings.</p>
-
-    <div class="cs__evidence">
-      <span class="cs__evidence-label">How we knew</span>
-      <span class="cs__evidence-text"><strong>How we measured the agents.</strong> Agent quality was tracked against human outcomes, not benchmarks: flag precision (how often a compliance flag survived human review), per-gate rejection rate as a drift signal, regeneration acceptance (how often a v2 shipped without further notes), and a review-time floor per cell, the rubber-stamp detector that triggered the batch guardrail. When rejection rates fell too low, we treated it as reviewer fatigue, not agent excellence.</span>
-    </div>
-  </div>
-
-  <div class="cs__section" id="s06" data-reveal>
-    <span class="cs__section-num">06 What It Demonstrates</span>
+  <div class="cs__section" id="s08" data-reveal>
+    <span class="cs__section-num">08 The Outcome</span>
     <h2 class="cs__section-h">The work did not get smaller. Every step of it got an owner.</h2>
     <div class="cs__section-text">
       <p>Before, a launch moved through file names and email threads, and nobody could say who had approved what. In the demo launch the brief arrives at 13:02 and Sofia signs at 15:24. Six agents produce and check 36 packages in between, and three people make the decisions instead of reading 36 documents: Maya settles one question and three rewrites, Daniel resolves four flags, Sofia makes 18 choices.</p>
       <p>Those figures come from the demo launch; the client's are under NDA. What the case can show is the mechanism. The AI did not earn trust here by writing better. It earned it once the team could see what it was allowed to decide, and who answered for everything else.</p>
     </div>
 
+    <div class="cs__evidence">
+      <span class="cs__evidence-label">How we knew</span>
+      <span class="cs__evidence-text"><strong>How we measured the agents.</strong> Agent quality was tracked against human outcomes, not benchmarks: flag precision (how often a compliance flag survived human review), per-gate rejection rate as a drift signal, regeneration acceptance (how often a v2 shipped without further notes), and a review-time floor per cell, the rubber-stamp detector that triggered the batch guardrail. When rejection rates fell too low, we treated it as reviewer fatigue, not agent excellence.</span>
+    </div>
   </div>
 
   <!-- Next project -->
