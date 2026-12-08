@@ -179,6 +179,60 @@
       <p>Six agents and not one, for the same reason. An agent that writes and then checks its own work cannot be supervised. Each agent here has one job, one output a person can read and a short list of what it may and may not do, so when something goes wrong it has an address.</p>
     </div>
 
+    <p style="font-family:var(--m);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin:44px 0 10px">The six agents on this launch</p>
+    <style>
+    .ag{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 14px}
+    .ag__c{border:1px solid var(--b2);border-radius:12px;padding:18px 18px 16px;display:grid;gap:10px;align-content:start;background:linear-gradient(135deg,var(--bg2),var(--bg3))}
+    .ag__h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
+    .ag__n{font-family:var(--s);font-size:1rem;font-weight:700;color:var(--t1)}
+    .ag__tag{font-family:var(--m);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);border:1px solid var(--ac);border-radius:999px;padding:2px 8px;white-space:nowrap}
+    .ag__tag--opt{color:var(--t3);border-color:var(--b2)}
+    .ag__r{display:grid;grid-template-columns:86px 1fr;gap:10px;font-family:var(--s);font-size:.86rem;color:var(--t2);line-height:1.55}
+    .ag__k{font-family:var(--m);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-top:4px}
+    .ag__r--no .ag__k{color:var(--dn)}
+    @media(max-width:980px){.ag{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.ag{grid-template-columns:1fr}}
+    </style>
+    <div class="ag">
+      <div class="ag__c">
+        <div class="ag__h"><span class="ag__n">Brief Parser</span><span class="ag__tag">Core</span></div>
+        <div class="ag__r"><span class="ag__k">Does</span><span>Reads the brief as it arrived and structures it: products, retailers, variants, claims.</span></div>
+        <div class="ag__r"><span class="ag__k">Hands over</span><span>A structured brief and the questions it cannot settle, to Gate 1.</span></div>
+        <div class="ag__r ag__r--no"><span class="ag__k">Cannot</span><span>Lock the brief.</span></div>
+      </div>
+      <div class="ag__c">
+        <div class="ag__h"><span class="ag__n">Copy Drafter</span><span class="ag__tag">Core</span></div>
+        <div class="ag__r"><span class="ag__k">Does</span><span>Writes title, bullets and description, two variants per product and retailer. Rewrites what a person sends back, from their note.</span></div>
+        <div class="ag__r"><span class="ag__k">Hands over</span><span>All 36 packages, to Gate 2.</span></div>
+        <div class="ag__r ag__r--no"><span class="ag__k">Cannot</span><span>Approve its own drafts.</span></div>
+      </div>
+      <div class="ag__c">
+        <div class="ag__h"><span class="ag__n">Diff Reporter</span><span class="ag__tag ag__tag--opt">Optional</span></div>
+        <div class="ag__r"><span class="ag__k">Does</span><span>Compares two versions of a package after a rewrite.</span></div>
+        <div class="ag__r"><span class="ag__k">Hands over</span><span>What changed, shown next to the rewrite at the gate that sent it back.</span></div>
+        <div class="ag__r ag__r--no"><span class="ag__k">Cannot</span><span>Decide whether the change is enough.</span></div>
+      </div>
+      <div class="ag__c">
+        <div class="ag__h"><span class="ag__n">Spec Checker</span><span class="ag__tag">Core</span></div>
+        <div class="ag__r"><span class="ag__k">Does</span><span>Checks every package against each retailer&#8217;s limits.</span></div>
+        <div class="ag__r"><span class="ag__k">Hands over</span><span>Packages that fit. Nothing moves on until they do.</span></div>
+        <div class="ag__r ag__r--no"><span class="ag__k">Cannot</span><span>Waive a limit.</span></div>
+      </div>
+      <div class="ag__c">
+        <div class="ag__h"><span class="ag__n">Consistency Auditor</span><span class="ag__tag ag__tag--opt">Optional</span></div>
+        <div class="ag__r"><span class="ag__k">Does</span><span>Compares all packages against each other and finds the same claim repeated.</span></div>
+        <div class="ag__r"><span class="ag__k">Hands over</span><span>Groups of packages that share a claim, so one decision covers all of them.</span></div>
+        <div class="ag__r ag__r--no"><span class="ag__k">Cannot</span><span>Change the copy.</span></div>
+      </div>
+      <div class="ag__c">
+        <div class="ag__h"><span class="ag__n">Compliance Scanner</span><span class="ag__tag">Core</span></div>
+        <div class="ag__r"><span class="ag__k">Does</span><span>Reads every claim against the claims library.</span></div>
+        <div class="ag__r"><span class="ag__k">Hands over</span><span>Only the flags that need a person, to Gate 3.</span></div>
+        <div class="ag__r ag__r--no"><span class="ag__k">Cannot</span><span>Clear a claim.</span></div>
+      </div>
+    </div>
+    <p class="cs__img-cap" style="text-align:left;margin:0 0 20px">Four agents are core and come with every launch. Two are optional and were added for this one. The library holds two more, Image Generator and Translator, for briefs that ask for new visuals or another language. Every agent has one line it cannot cross, and none of them can approve or publish.</p>
+
   <style>
   .wf-swim{background:var(--bg2);border:1px solid var(--b2);border-radius:12px;padding:20px;margin:28px 0 10px;cursor:zoom-in;position:relative}
   .wf-swim::after{content:"\2922  expand";position:absolute;top:10px;right:14px;font-family:var(--m);font-size:10px;color:var(--t3);opacity:.7}
