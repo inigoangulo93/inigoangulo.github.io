@@ -89,16 +89,11 @@
     <div class="cs__metric"><span class="cs__metric-val cs__metric-val--ac">6 &#8594; 4</span><span class="cs__metric-label">Gates, after testing showed two were rubber stamps</span></div>
     <div class="cs__metric"><span class="cs__metric-val cs__metric-val--am">0</span><span class="cs__metric-label">Packages that can ship without a named approver</span></div>
   </div>
-  <p class="cs__sub" style="margin:-16px 0 32px;font-size:.78rem;color:var(--t3)">How to read the numbers: they come from the demo launch shown in the screens, not from the client. What each kind of evidence on this page is worth is set out just below.</p>
 
   <!-- Hero visual -->
   <div class="cs__img cs__img--wide" data-reveal><img src="../img/shelfflow/cover.png?v=1208b" alt="ShelfFlow canvas in Build mode: a library of agents and gates, and the start of the pipeline as a row of nodes with a sent back loop, above a minimap of the whole flow"></div>
   <p class="cs__img-cap">The canvas for one launch. Violet nodes are agents, black ones are gates with a person's name on them.</p>
 
-  <div class="cs__evidence" data-reveal>
-    <span class="cs__evidence-label">My role</span>
-    <span class="cs__evidence-text" style="display:block"><span style="display:grid;grid-template-columns:120px 1fr;gap:12px;margin-top:10px"><span style="font-family:var(--m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-top:4px">Design</span><span>I was the only designer on ShelfFlow. Every flow and screen on this page is mine.</span></span><span style="display:grid;grid-template-columns:120px 1fr;gap:12px;margin-top:10px"><span style="font-family:var(--m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-top:4px">Product</span><span>I led the experience and worked the strategy together with the director of product.</span></span><span style="display:grid;grid-template-columns:120px 1fr;gap:12px;margin-top:10px"><span style="font-family:var(--m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-top:4px">Engineering</span><span>Developers were in from the first weeks, before the design was settled, because the canvas was the expensive bet and they had to agree it was worth building.</span></span></span>
-  </div>
 
   <div class="cs__evidence" data-reveal>
     <span class="cs__evidence-label">What this page rests on</span>
@@ -362,15 +357,13 @@
 
   <div class="cs__section" id="s03" data-reveal>
     <span class="cs__section-num">03 The Process</span>
-    <h2 class="cs__section-h">How we got from four dashboards to one set of decisions.</h2>
+    <h2 class="cs__section-h">How we got from a dashboard per client to one set of decisions.</h2>
     <div class="cs__section-text">
-      <p>We ran product workshops to get to the core of the problem. That material is under NDA, so the four boards below are redrawn for this page. They follow the order of the thinking: where it started, who decides what and which agents do the rest, the states a package moves through, and how to show all of it.</p>
+      <p>We ran product workshops to get to the core of the problem. That material is under NDA, so the boards below are redrawn for this page. They follow the order of the thinking: where it started, which agents do the work and what none of them may do, and the states a package moves through.</p>
     </div>
 
   <div class="cs__img" data-reveal><img src="../img/shelfflow/process/01-start.webp?v=1208d" alt="Process board: four clients, each with a different dashboard, the failure they shared and the decision to build one product for every account" width="1920" height="961" loading="lazy" decoding="async"></div>
   <p class="cs__img-cap">Where it started. A dashboard per client, all different, all blind once several launches ran at the same time. The decision was one product every account could run on.</p>
-  <div class="cs__img" data-reveal><img src="../img/shelfflow/process/02-authority.webp?v=1208d" alt="Process board: a table of eleven launch steps showing which are done by an agent, which are decided by a person at a gate, and who owns each decision" width="1920" height="940" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">Who decides what. Every step of a launch, whether an agent does it or a person decides it, and which person. No agent approves and no agent publishes.</p>
   <p style="font-family:var(--m);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin:44px 0 10px">The six agents on this launch</p>
   <style>
   .ag{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 14px}
@@ -434,8 +427,6 @@
   <p class="cs__img-cap" style="text-align:left;margin:0 0 28px">Each agent as it sits on the canvas. Four are core and come with every launch. Two are optional and were added for this one. The library holds two more, Image Generator and Translator, for briefs that ask for new visuals or another language. Every agent has one line it cannot cross, and none of them can approve or publish.</p>
   <div class="cs__img" data-reveal><img src="../img/shelfflow/process/03-states.webp?v=1208d" alt="Process board: state diagram of a content package from drafted to live, with the loops for sent back and flagged, marking which states an agent sets and which a person sets" width="1920" height="987" loading="lazy" decoding="async"></div>
   <p class="cs__img-cap">The states of a package. Each one has a name and one way in. The chips, the gate headers and the audit trail later in this page all read from this diagram.</p>
-  <div class="cs__img" data-reveal><img src="../img/shelfflow/process/04-views.webp?v=1208d" alt="Process board comparing three ways to show a launch: a line, a table and a canvas, with what each shows and hides" width="1920" height="939" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">Three ways to show a launch. The line survived as the stepper in the launch bar and the table as the Matrix view. The canvas became the main view because it is the only one that shows who decides.</p>
   </div>
 
   <div class="cs__section" id="s04" data-reveal>
@@ -462,7 +453,6 @@
       <div class="vv__row"><span class="vv__t">Version one, six gates</span><div class="vv__cells"><div class="vv__c vv__c--bad"><span class="vv__n">Intake</span><span class="vv__s">&#9670; Signed in seconds</span></div><div class="vv__c"><span class="vv__n">Brief</span><span class="vv__s">&#9670; Gate</span></div><div class="vv__c"><span class="vv__n">Drafts</span><span class="vv__s">&#9670; Gate</span></div><div class="vv__c vv__c--bad"><span class="vv__n">Adaptation</span><span class="vv__s">&#9670; Signed in seconds</span></div><div class="vv__c"><span class="vv__n">Compliance</span><span class="vv__s">&#9670; Gate</span></div><div class="vv__c"><span class="vv__n">Launch</span><span class="vv__s">&#9670; Gate</span></div></div></div>
       <div class="vv__row"><span class="vv__t">Version two, four gates</span><div class="vv__cells"><div class="vv__c vv__c--agent"><span class="vv__n">Intake</span><span class="vv__s">Checked by an agent</span></div><div class="vv__c"><span class="vv__n">Brief</span><span class="vv__s">&#9670; Gate</span></div><div class="vv__c"><span class="vv__n">Drafts</span><span class="vv__s">&#9670; Gate</span></div><div class="vv__c vv__c--agent"><span class="vv__n">Adaptation</span><span class="vv__s">Checked by an agent</span></div><div class="vv__c"><span class="vv__n">Compliance</span><span class="vv__s">&#9670; Gate</span></div><div class="vv__c"><span class="vv__n">Launch</span><span class="vv__s">&#9670; Gate</span></div></div></div>
     </div>
-    <p class="cs__img-cap" style="text-align:left;margin:0 0 20px">Version one put a signature at every stage. The two at brief intake and after retailer adaptation were signed in seconds, so version two keeps four gates and leaves those two checks to agents, whose results reach a person at the next gate.</p>
 
     <div class="cs__reflection" style="border-color:var(--dn);background:var(--dng)">
       <span class="cs__reflection-h" style="color:var(--dn)">Six gates</span>
@@ -474,7 +464,6 @@
       <span class="cs__reflection-text" style="display:block"><span style="display:grid;grid-template-columns:92px 1fr;gap:12px;margin-top:10px"><span style="font-family:var(--m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-top:4px">Saw</span><span>v1 let reviewers approve packages in bulk without opening them. In testing they did exactly that to save time.</span></span><span style="display:grid;grid-template-columns:92px 1fr;gap:12px;margin-top:10px"><span style="font-family:var(--m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-top:4px">Changed</span><span>The shortcut stays locked until each remaining package has been opened, and a review-time floor per cell marks approvals that come too fast.</span></span><span style="display:grid;grid-template-columns:92px 1fr;gap:12px;margin-top:10px"><span style="font-family:var(--m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-top:4px">Now</span><span>You can test it in <a href="/lab/hold-the-gate/" style="color:inherit">the Lab</a>: press the shortcut early and it refuses, and the refusal is written to the audit trail.</span></span></span>
     </div>
 
-    <p class="cs__img-cap" style="text-align:left;margin:0 0 20px">The prototype sessions, which I attended with the product manager, are under NDA, so this page shows the mechanism each finding produced, not the recordings.</p>
   </div>
 
   <div class="cs__section" id="s05" data-reveal>
@@ -484,6 +473,8 @@
       <p>The obvious interface was a progress view: stages on a line and a bar that fills. It would have hidden what the team most needed to see, which is how the work is wired and where each person stands in it. So the canvas does two jobs. The operator composes the pipeline on it, and the same drawing then executes.</p>
       <p>A canvas is an expensive choice. Drag and drop, sockets, panning and live states all cost more to build than a list, so I took it to the developers early and walked them through what it would take. We decided to pay for it because the canvas here is not decoration: it is the whole pipeline in one view, with its states and the person who stands at each gate.</p>
     </div>
+  <div class="cs__img" data-reveal><img src="../img/shelfflow/process/04-views.webp?v=1208d" alt="Process board comparing three ways to show a launch: a line, a table and a canvas, with what each shows and hides" width="1920" height="939" loading="lazy" decoding="async"></div>
+  <p class="cs__img-cap">Three ways to show a launch, redrawn from the workshops. The line survived as the stepper in the launch bar and the table as the Matrix view. The canvas became the main view because it is the only one that shows who decides.</p>
 
     <div class="cs__section-text">
       <p>A real launch does not fit on one screen, and the canvas does not pretend it does. The flow reads in one direction and the operator pans along it, the way they would in any design tool. A minimap keeps the whole pipeline in view and marks the gate that is waiting. Each kind of node shows what it carries: a brief shows the product and where it sells, an agent shows what it made, a gate shows who signs.</p>
@@ -582,7 +573,7 @@
 
   <div class="cs__section" id="s07" data-reveal>
     <span class="cs__section-num">07 The System</span>
-    <h2 class="cs__section-h">Three rules keep every screen reading the same way.</h2>
+    <h2 class="cs__section-h">The rules that keep every screen reading the same way.</h2>
     <div class="cs__section-text">
       <p>A product with six agents, four gates and three views falls apart if each screen invents its own signals. Three rules run through all of them: a gate always tells you where the launch is, an action appears when it is relevant, and a label answers exactly one question.</p>
     </div>
@@ -629,10 +620,8 @@
     <div class="cs__section-text">
       <p>So groups fold. A retailer with nothing waiting collapses into one card that still says which markets it holds, what is inside and how far along it is. It opens from the arrow, from the Expand button or with a double click. Folding is a view and changes nothing in the flow. A group that needs someone does not stay folded: when a gate inside it is blocked or has no owner, it opens. People show where they are working: on the node in an open group, on the flag of their market in a folded one, so a folded group still says who is inside it.</p>
     </div>
-  <div class="cs__img" data-reveal><img src="../img/shelfflow/v8/scale-folded.webp?v=1209b" alt="The same launch with two retailer groups folded into single cards and one group open, showing its four markets with their agents and gates at a readable size" width="1920" height="1080" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">The same launch with two retailers folded and one open, and seven people working in it at once. Folded means there is nothing for you there.</p>
   <div class="cs__img" data-reveal><img src="../img/shelfflow/v8/scale-folded-detail.webp?v=1209b" alt="Close view: a folded group with its markets as flags, a summary of what is inside, its state and an Expand button; an open group with a Translator, a Compliance Scanner and a Gate 3 for each market; and a folded group on hover with the hint to double click" width="1320" height="1060" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">Up close. A folded group shows it with an arrow and an Expand button, and keeps its markets, its contents and its state in view. Open, each market is a row, and the Translator is there only when the market needs one. Avatars mark who is where: on a node, at their own gate, or on a market inside a folded group.</p>
+  <p class="cs__img-cap">The same launch with two retailers folded and one open, and seven people working in it at once. Folded means there is nothing for you there, and a folded group shows it with an arrow and an Expand button, and keeps its markets, its contents and its state in view. Open, each market is a row, and the Translator is there only when the market needs one. Avatars mark who is where: on a node, at their own gate, or on a market inside a folded group.</p>
     <div class="cs__section-text">
       <p>What does not fold is the review. The owner of a market signs the same product once for every retailer that sells there. The canvas scales and the gates do not yet.</p>
     </div>
