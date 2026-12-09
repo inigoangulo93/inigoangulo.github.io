@@ -483,16 +483,8 @@
     <div class="cs__section-text">
       <p>The obvious interface was a progress view: stages on a line and a bar that fills. It would have hidden what the team most needed to see, which is how the work is wired and where each person stands in it. So the canvas does two jobs. The operator composes the pipeline on it, and the same drawing then executes.</p>
       <p>A canvas is an expensive choice. Drag and drop, sockets, panning and live states all cost more to build than a list, so I took it to the developers early and walked them through what it would take. We decided to pay for it because the canvas here is not decoration: it is the whole pipeline in one view, with its states and the person who stands at each gate.</p>
-      <p>In Build mode the operator works from a library: agents, human gates, a split per retailer, a merge, a loop for work that is sent back, and a condition that routes regulated claims to an extra legal gate. The rules live in the canvas instead of a policy document. A gate needs a named owner before the launch can run, the four core gates cannot be deleted, and an agent cannot be wired to Publish.</p>
     </div>
 
-  <div class="cs__screens" data-reveal>
-    <div class="cs__screen"><img src="../img/shelfflow/v4/build-place.webp?v=1208b" alt="Dragging a condition from the library onto an edge of the pipeline" width="1920" height="1080" loading="lazy" decoding="async"><span class="cs__screen-label">Place a node / the edge shows where it fits</span></div>
-    <div class="cs__screen"><img src="../img/shelfflow/v4/build-connect.webp?v=1208b" alt="Pulling a connection from the condition to a new legal review gate" width="1920" height="1080" loading="lazy" decoding="async"><span class="cs__screen-label">Connect a node / the socket shows where it lands</span></div>
-  </div>
-  <p class="cs__img-cap">Adding a branch. A condition dropped between Gate 3 and Gate 4 sends regulated claims through a legal gate, and the launch cannot run until that gate has an owner.</p>
-  <div class="cs__img" data-reveal><img src="../img/shelfflow/v4/build-refuse.webp?v=1208b" alt="The canvas refusing a connection from an agent straight to Publish" width="1920" height="1080" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">A line from an agent to Publish. The canvas refuses it and says why.</p>
     <div class="cs__section-text">
       <p>A real launch does not fit on one screen, and the canvas does not pretend it does. The flow reads in one direction and the operator pans along it, the way they would in any design tool. A minimap keeps the whole pipeline in view and marks the gate that is waiting. Each kind of node shows what it carries: a brief shows the product and where it sells, an agent shows what it made, a gate shows who signs.</p>
     </div>
@@ -506,28 +498,39 @@
     <h2 class="cs__section-h">Lumina Glow, from brief to live in 2 hours 22 minutes.</h2>
     <div class="cs__section-text">
       <p>This section follows one launch from the demo data: Lumina Glow, a Vitamin C line, six products on Amazon, Sephora and Walmart. The times come from its audit trail.</p>
+      <p>It has two halves, and they happen on the same canvas. First the launch is built: the brief, where it goes, and the pipeline that will carry it. Then it runs, and four people decide.</p>
     </div>
 
-    <p style="font-family:var(--m);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin:44px 0 10px">13:02 / A new launch</p>
+    <p style="font-family:var(--s);font-size:1.25rem;font-weight:700;color:var(--t1);margin:56px 0 0">Build</p>
+    <p style="font-family:var(--m);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin:44px 0 10px">13:02 / The brief</p>
     <div class="cs__section-text">
       <p>A launch starts with the brief as it arrived: a pasted note with a typo in the title and a spreadsheet of SKUs. Alex does not fill in a form, because structuring the brief is the first agent's job. What the screen does add is the name of the person who signs it, so the first decision has an owner before any agent runs.</p>
-      <p>Two choices follow: where the launch goes and which shape it starts from. Then the board opens in Build, already wired, with the four gates on it and a name on each. The legal branch shown earlier is the one thing Alex adds by hand before the run.</p>
     </div>
-
-  <div class="cs__screens" data-reveal>
-    <div class="cs__screen"><img src="../img/shelfflow/v7/new-launch-brief.webp?v=1208b" alt="New launch: the brief pasted as plain text, a spreadsheet of SKUs attached, and the Content Lead named as the person who signs at Gate 1" width="1920" height="1080" loading="lazy" decoding="async"><span class="cs__screen-label">New launch / the brief as it arrived</span></div>
-    <div class="cs__screen"><img src="../img/shelfflow/v7/build-start.webp?v=1208b" alt="The canvas as it first opens in Build mode: the brief, the first agents and Gates 1 and 2 already wired, a library of nodes on the left and a minimap of the whole flow" width="1920" height="1080" loading="lazy" decoding="async"><span class="cs__screen-label">The board as it opens / gates already owned</span></div>
-  </div>
-  <p class="cs__img-cap">The first step, and the board it leads to once scope and shape are set.</p>
+  <div class="cs__img" data-reveal><img src="../img/shelfflow/v7/new-launch-brief.webp?v=1208b" alt="New launch: the brief pasted as plain text, a spreadsheet of SKUs attached, and the Content Lead named as the person who signs at Gate 1" width="1920" height="1080" loading="lazy" decoding="async"></div>
+  <p class="cs__img-cap">New launch. The brief as it arrived, and the name of the person who will sign it.</p>
+    <p style="font-family:var(--m);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin:44px 0 10px">Scope / where it goes</p>
     <div class="cs__section-text">
-      <p>The first of those choices is where the launch goes. Markets and retailers are chosen first, because everything downstream follows from them: how many packages there are, which claims rules apply and who has to sign. Retailers depend on the market, so the choice is a grid, and the package count moves as it changes.</p>
+      <p>Before anything is drawn, Alex says where the launch goes. Markets and retailers are chosen first, because everything downstream follows from them: how many packages there are, which claims rules apply and who has to sign. Retailers depend on the market, so the choice is a grid, and the package count moves as it changes.</p>
     </div>
-
+  <div class="cs__img" data-reveal><img src="../img/shelfflow/v5/scope-step.webp?v=1208b" alt="Setting the scope of a launch: markets on the left, a grid of retailers per market on the right, and the package count below" width="1920" height="1080" loading="lazy" decoding="async"></div>
+  <p class="cs__img-cap">Lumina Glow goes to one market and three retailers: 6 products, 3 retailers, 2 variants, 36 packages.</p>
+    <p style="font-family:var(--m);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin:44px 0 10px">The canvas / built before it runs</p>
+    <div class="cs__section-text">
+      <p>With the scope set, Alex picks the shape to start from and the board opens in Build, already wired, with the four gates on it and a name on each.</p>
+    </div>
+  <div class="cs__img" data-reveal><img src="../img/shelfflow/v7/build-start.webp?v=1208b" alt="The canvas as it first opens in Build mode: the brief, the first agents and Gates 1 and 2 already wired, a library of nodes on the left and a minimap of the whole flow" width="1920" height="1080" loading="lazy" decoding="async"></div>
+  <p class="cs__img-cap">The board as it opens: the brief, the agents and the gates, each one already owned.</p>
+    <div class="cs__section-text">
+      <p>In Build mode the operator works from a library: agents, human gates, a split per retailer, a merge, a loop for work that is sent back, and a condition that routes regulated claims to an extra legal gate. The rules live in the canvas instead of a policy document. A gate needs a named owner before the launch can run, the four core gates cannot be deleted, and an agent cannot be wired to Publish.</p>
+    </div>
   <div class="cs__screens" data-reveal>
-    <div class="cs__screen"><img src="../img/shelfflow/v5/scope-step.webp?v=1208b" alt="Setting the scope of a launch: markets on the left, a grid of retailers per market on the right, and the package count below" width="1920" height="1080" loading="lazy" decoding="async"><span class="cs__screen-label">Scope first / markets, retailers, package count</span></div>
-    <div class="cs__screen"><img src="../img/shelfflow/v5/scope-panel.webp?v=1208b" alt="The scope panel open on the canvas, previewing what adding the United Kingdom would change" width="1920" height="1080" loading="lazy" decoding="async"><span class="cs__screen-label">On the canvas / what a second market adds</span></div>
+    <div class="cs__screen"><img src="../img/shelfflow/v4/build-place.webp?v=1208b" alt="Dragging a condition from the library onto an edge of the pipeline" width="1920" height="1080" loading="lazy" decoding="async"><span class="cs__screen-label">Place a node / the edge shows where it fits</span></div>
+    <div class="cs__screen"><img src="../img/shelfflow/v4/build-connect.webp?v=1208b" alt="Pulling a connection from the condition to a new legal review gate" width="1920" height="1080" loading="lazy" decoding="async"><span class="cs__screen-label">Connect a node / the socket shows where it lands</span></div>
   </div>
-  <p class="cs__img-cap">Lumina Glow goes to one market and three retailers: 6 products, 3 retailers, 2 variants, 36 packages. Adding the United Kingdom would add 24.</p>
+  <p class="cs__img-cap">Adding a branch. A condition dropped between Gate 3 and Gate 4 sends regulated claims through a legal gate, and the launch cannot run until that gate has an owner.</p>
+  <div class="cs__img" data-reveal><img src="../img/shelfflow/v4/build-refuse.webp?v=1208b" alt="The canvas refusing a connection from an agent straight to Publish" width="1920" height="1080" loading="lazy" decoding="async"></div>
+  <p class="cs__img-cap">A line from an agent to Publish. The canvas refuses it and says why.</p>
+    <p style="font-family:var(--s);font-size:1.25rem;font-weight:700;color:var(--t1);margin:56px 0 0">Run</p>
     <p style="font-family:var(--m);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin:44px 0 10px">13:02 to 13:14 / Gate 1, the brief</p>
     <div class="cs__section-text">
       <p>Alex submits the brief. The Brief Parser structures it into 6 SKUs and 36 packages, and stops on what it cannot settle: the brief names three markets, but every retailer and SKU is US only. Maya answers the question and locks the brief. From here it cannot change silently.</p>
@@ -546,11 +549,6 @@
     <div class="cs__section-text">
       <p>Past Gate 2 the Spec Checker takes each retailer against its own limits, one row per retailer, and nothing moves on until all three fit. Then the Compliance Scanner reads every claim. On the canvas an agent says what it did in one line: packages written, retailers that fit, claims flagged. The detail is one click away.</p>
     </div>
-
-  <div class="cs__img" data-reveal><img src="../img/shelfflow/v4/zoom-split.webp?v=1208b" alt="Close view of the Spec Checker while it runs: one row per retailer, Amazon fits, Sephora and Walmart are being checked" width="1520" height="800" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">The Spec Checker while it runs. Amazon fits, Sephora and Walmart are still being checked.</p>
-  <div class="cs__img" data-reveal><img src="../img/shelfflow/v4/run-agent.webp?v=1208b" alt="Clicking the Compliance Scanner opens its essentials in a side panel" width="1920" height="1080" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">Clicking the scanner: what it flagged, what it may and may not do, and how often its flags hold up once a person checks them.</p>
     <p style="font-family:var(--m);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin:44px 0 10px">14:22 to 14:52 / Gate 3, compliance</p>
     <div class="cs__section-text">
       <p>The scanner raises four flags: "clinically proven", "results in 14 days", "dermatologist approved" and "all-day protection". They sit on six packages, because the same claim repeats across retailers. The other 30 are clear. The flags are what the agent caught, not what shipped. Daniel takes them one at a time.</p>
@@ -558,12 +556,8 @@
 
   <div class="cs__img" data-reveal><img src="../img/shelfflow/v6/gate-panel.webp?v=1208b" alt="Gate 3 selected on the canvas with its side panel open: four flagged claims, the count of clear packages and a Review flags button" width="1920" height="1080" loading="lazy" decoding="async"></div>
   <p class="cs__img-cap">Gate 3 from Daniel's seat. Selecting the gate opens it in the side panel, where every node opens, and the decision starts from Review.</p>
-  <div class="cs__img" data-reveal><img src="../img/shelfflow/v6/matrix.webp?v=1208b" alt="The Matrix view: six products by three retailers, two variants per cell, with the six flagged packages marked in red" width="1920" height="1080" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">The same moment in the Matrix view: every package by product and retailer. Four flags on six packages, 30 clear.</p>
   <div class="cs__img" data-reveal><img src="../img/shelfflow/v4/gate3-review.webp?v=1208b" alt="Gate 3 opened over the canvas, showing one flagged sentence" width="1920" height="1080" loading="lazy" decoding="async"></div>
   <p class="cs__img-cap">One flag: the sentence, the reason, a note for the agent, and a keyboard shortcut per answer. This decision also covers the same claim in two other packages.</p>
-  <div class="cs__img" data-reveal><img src="../img/shelfflow/v3/gate3-evidence.webp?v=1208b" alt="The full evidence view for one flag, with the decision panel" width="1920" height="1080" loading="lazy" decoding="async"></div>
-  <p class="cs__img-cap">The evidence behind it: the rule, the source sentence in the brief, and a suggested rewrite that is never applied on its own.</p>
     <p style="font-family:var(--m);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin:44px 0 10px">14:52 to 15:24 / Gate 4, the launch</p>
     <div class="cs__section-text">
       <p>No regulated claim is left, so the legal branch is skipped. Sofia now chooses which of the two variants ships for each product and retailer: 18 choices, taken one at a time. A shortcut can apply her choice to the rest, and it stays locked until she has opened each one.</p>
@@ -584,6 +578,7 @@
   <div class="cs__img" data-reveal><img src="../img/shelfflow/v7/audit-complete.webp?v=1208c" alt="Audit trail of the finished launch: every step from the brief at 13:02 to Live at 15:24, people in bold, the four gate decisions tagged, and one step open showing who sent three packages back at Gate 3, why, and what the agents did next" width="1920" height="1408" loading="lazy" decoding="async"></div>
   <p class="cs__img-cap">The audit trail of the finished launch, from the brief at 13:02 to Live at 15:24. People are in bold and each gate decision is tagged, so "who approved this claim?" is one row with a name and a time. Every step opens in place: who, what, the note that went to the agent and what happened next.</p>
   </div>
+
 
   <div class="cs__section" id="s07" data-reveal>
     <span class="cs__section-num">07 The System</span>
